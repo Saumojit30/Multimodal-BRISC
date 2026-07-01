@@ -1,0 +1,33 @@
+# BRISC 2027 Multi-Task Configuration (Classification + Segmentation)
+
+seed: 42
+task: "multitask"  # Options: "cls", "seg", "multitask"
+
+data:
+  # Auto-resolved at runtime if not overridden via --data-dir
+  # Kaggle default: /kaggle/input/brisc2027
+  # Colab default: downloaded via kagglehub ("briscdataset/brisc2027")
+  data_dir: ""
+  image_size: 256
+  val_split: 0.15
+  num_workers: 2
+  pin_memory: true
+
+model:
+  encoder_name: "resnet34"         # Any smp-supported encoder (e.g. resnet34, efficientnet-b2, tu-convnext_small)
+  encoder_weights: "imagenet"      # Use null for random init
+  in_channels: 3
+  num_classes: 4                   # glioma, meningioma, pituitary, no_tumor
+  cls_dropout: 0.3
+
+train:
+  epochs: 25
+  batch_size: 16
+  lr: 3.0e-4
+  weight_decay: 1.0e-4
+  amp: true
+  grad_clip: 1.0
+  cls_loss_weight: 1.0
+  seg_loss_weight: 1.0
+  early_stopping_patience: 6
+  output_dir: "outputs"
