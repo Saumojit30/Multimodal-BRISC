@@ -8,9 +8,9 @@ data:
   # Kaggle default: /kaggle/input/brisc2027
   # Colab default: downloaded via kagglehub ("briscdataset/brisc2027")
   data_dir: ""
-  image_size: 256
+  image_size: 384
   val_split: 0.15
-  num_workers: 2
+  num_workers: 4
   pin_memory: true
 
 model:
@@ -21,13 +21,13 @@ model:
   cls_dropout: 0.3
 
 train:
-  epochs: 25
-  batch_size: 16
+  epochs: 40
+  batch_size: 32
   lr: 3.0e-4
   weight_decay: 1.0e-4
   amp: true
   grad_clip: 1.0
   cls_loss_weight: 1.0
-  seg_loss_weight: 1.0
-  early_stopping_patience: 6
+  seg_loss_weight: 2.0
+  early_stopping_patience: 8
   output_dir: "outputs"

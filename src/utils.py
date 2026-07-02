@@ -70,10 +70,11 @@ def save_checkpoint(
     """Save model and training state checkpoint."""
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
+    raw_model = model.module if hasattr(model, "module") else model
     torch.save(
         {
             "epoch": epoch,
-            "model_state_dict": model.state_dict(),
+            "model_state_dict": raw_model.state_dict(),
             "optimizer_state_dict": optimizer.state_dict(),
             "metrics": metrics,
             "config": config,

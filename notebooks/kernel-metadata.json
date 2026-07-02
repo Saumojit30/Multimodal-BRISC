@@ -1,0 +1,17 @@
+{
+  "id": "saumojitsantra/brisc2027-multitask-train",
+  "title": "BRISC 2027 Multi-Task Brain Tumor Training",
+  "code_file": "train_kaggle_colab.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "briscdataset/brisc2027"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}
